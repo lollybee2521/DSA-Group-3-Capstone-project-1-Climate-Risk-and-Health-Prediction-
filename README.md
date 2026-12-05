@@ -1,11 +1,3 @@
-{
- "cells": [
-  {
-   "cell_type": "markdown",
-   "id": "faf8cca8-b066-47e0-a182-1449b83dd892",
-   "metadata": {},
-   "source": [
-    "\n",
     "Capstone Project Summary: Climate-Sensitive Mortality Prediction\n",
     "\n",
     "\n",
