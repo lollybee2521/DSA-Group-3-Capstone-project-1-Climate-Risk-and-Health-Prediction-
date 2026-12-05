@@ -1,73 +1,26 @@
-    "Capstone Project Summary: Climate-Sensitive Mortality Prediction\n",
-    "\n",
-    "\n",
-    "1. Problem Statement & Objective\n",
-    "\n",
-    "Climate variability—such as extreme heatwaves, wide diurnal temperature fluctuations, and heavy precipitation—drives significant increases in preventable mortality, particularly among vulnerable age groups and exposed geographic zones. The objective of this project was to build, validate, and compare machine learning models capable of predicting whether a recorded mortality event was climate-sensitive (is_climate_sensitive) using demographic, geographic, and meteorological data.\n",
-    "\n",
-    "2. Data & Feature Engineering\n",
-    "\n",
-    "• Dataset Overview: Analyzed 3,146 labeled training records with zero missing values and a natural class distribution of 65.1% climate-sensitive (1) and 34.9% non-climate-sensitive (0), alongside an unlabeled test set for final inference.\n",
-    "• Feature Engineering: Dropped non-predictive unique identifiers (ID), converted deathdate into structured calendar components (death_year, death_month, death_day, death_dayofweek) to capture seasonal climate cycles, and engineered temperature_range (max_temperature - min_temperature) to quantify daily thermal stress. All transformations were applied identically to both training and test sets.\n",
-    "\n",
-    "3. Validation Strategy & Preprocessing\n",
-    "\n",
-    "• Leak-Free Cross-Validation: Implemented 5-Fold StratifiedGroupKFold grouped by year-month. Grouping by calendar month ensured that multiple deaths occurring during the same localized weather event remained within the same fold, eliminating meteorological autocorrelation leakage while preserving the 65/35 class ratio.\n",
-    "• Leak-Free Pipelines: Wrapped StandardScaler (for numerical features) and OneHotEncoder (for categorical features zone, gender, and location) inside scikit-learn Pipeline objects fitted strictly within each training fold, while leveraging native categorical splitting for gradient-boosted trees.\n",
-    "\n",
-    "4. Model Comparison & Results\n",
-    "\n",
-    "Four models spanning three distinct machine learning families were evaluated across identical 5-fold splits:\n",
-    "\n",
-    "Model\tFamily\tTrain AUC\tVal AUC\tLog Loss\tF1 Score\tAccuracy\n",
-    "LightGBM\n",
-    "\tGradient Boosting\t0.9156\t0.8119\t0.4907\t0.7942\t0.7282\n",
-    "HistGradientBoosting\n",
-    "\tGradient Boosting\t0.9158\t0.8102\t0.4931\t0.7965\t0.7320\n",
-    "Random Forest\n",
-    "\tBagging Ensemble\t0.8650\t0.8089\t0.5491\t0.8081\t0.7080\n",
-    "Logistic Regression\n",
-    "\tLinear Baseline\t0.8113\t0.7997\t0.5172\t0.8164\t0.7427\n",
-    "\n",
-    "\n",
-    "5. Final Inference & Business Impact\n",
-    "\n",
-    "• Winning Model: LightGBM achieved the highest validation discrimination (Val AUC = 0.8119) and lowest probability calibration error (Log Loss = 0.4907), proving that non-linear interactions between temperature extremes, age, and geographic location improve predictive accuracy over linear baselines.\n",
-    "• Test Set Generalization: Retrained on 100% of the training data, LightGBM generated well-calibrated probabilities and balanced predictions on the unseen test set (74.17% positive vs. 25.83% negative, saved to capstone_predictions.csv), closely mirroring historical patterns.\n",
-    "• Public Health Value: This framework enables public health authorities to automate climate-mortality surveillance, flag high-risk weather windows, and prioritize protective interventions for vulnerable populations and regions.\n"
-   ]
-  },
-  {
-   "cell_type": "code",
-   "execution_count": null,
-   "id": "bb63fc58-fd0f-4732-9912-718e253337a9",
-   "metadata": {},
-   "outputs": [],
-   "source": []
-  }
- ],
- "metadata": {
-  "kernelspec": {
-   "display_name": "Python 3 (ipykernel)",
-   "language": "python",
-   "name": "python3"
-  },
-  "language_info": {
-   "codemirror_mode": {
-    "name": "ipython",
-    "version": 3
-   },
-   "file_extension": ".py",
-   "mimetype": "text/x-python",
-   "name": "python",
-   "nbconvert_exporter": "python",
-   "pygments_lexer": "ipython3",
-   "version": "3.14.6"
-  }
- },
- "nbformat": 4,
- "nbformat_minor": 5
-}
+   # Climate-Sensitive Mortality Prediction
+
+A machine learning capstone project predicting whether mortality events are climate-sensitive using demographic, geographic, and meteorological data.
+
+---
+
+## 1. Problem Statement & Objective
+Quantifies and predicts climate-driven mortality using machine learning models trained on demographic and weather data.
+
+## 2. Data & Feature Engineering
+* **Dataset:** Labeled training records and an unlabeled test set.
+* **Engineering:** Removed unnecessary identifiers, processed dates into calendar components, and engineered thermal stress features.
+
+## 3. Validation Strategy & Preprocessing
+* **Cross-Validation:** Stratified grouped cross-validation to prevent data leakage.
+* **Pipelines:** Leak-free preprocessing pipelines with scaling and encoding.
+
+## 4. Model Comparison & Results
+Includes evaluations across LightGBM, HistGradientBoosting, Random Forest, and Logistic Regression models.
+
+## 5. Final Inference & Business Impact
+* **Winning Model:** LightGBM led validation performance.
+* **Public Health Value:** Automates climate-mortality surveillance and early risk identification.
 
 ## 📚 References
 
